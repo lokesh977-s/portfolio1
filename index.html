@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lokesh s — Web & Software Developer</title>
+  <meta name="description" content="Portfolio of Lokesh S — Aspiring Web & Software Developer building intelligent, scalable digital solutions." />
+
+  <!-- ═══ FONTS: Bebas Neue (display) + Outfit (body) + JetBrains Mono (code) ═══ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;900&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+
+  <!-- ═══ GSAP ═══ -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/SplitText.min.js" defer></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       LOADER
+  ═══════════════════════════════════════════ -->
+  <div id="loader" aria-hidden="true">
+    <div class="loader-content">
+      <div class="loader-logo">LS</div>
+      <div class="loader-track">
+        <div class="loader-bar-fill"></div>
+      </div>
+      <p class="loader-status">
+        <span class="loader-dot"></span>
+        <span id="loader-msg">Initializing systems...</span>
+      </p>
+    </div>
+    <div class="loader-scanlines"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SCROLL PROGRESS
+  ═══════════════════════════════════════════ -->
+  <div id="scroll-progress" aria-hidden="true">
+    <div id="scroll-fill"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       CUSTOM CURSOR
+  ═══════════════════════════════════════════ -->
+  <div id="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════════
+       NAVIGATION
+  ═══════════════════════════════════════════ -->
+  <nav id="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-brand" aria-label="Home">
+        <span class="brand-bracket">[</span>LOKESH<span class="brand-accent">_S</span><span class="brand-bracket">]</span>
+      </a>
+
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#about"        class="nav-link" data-num="01">About</a></li>
+        <li><a href="#skills"       class="nav-link" data-num="02">Skills</a></li>
+        <li><a href="#experience"   class="nav-link" data-num="03">Experience</a></li>
+        <li><a href="#projects"     class="nav-link" data-num="04">Projects</a></li>
+        <li><a href="#certifications" class="nav-link" data-num="05">Certs</a></li>
+        <li><a href="#contact"      class="nav-link" data-num="06">Contact</a></li>
+      </ul>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════
+       HERO SECTION
+  ═══════════════════════════════════════════ -->
+  <section id="hero" aria-label="Introduction">
+
+    <!-- Animated background particles canvas -->
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+
+    <!-- Decorative grid overlay -->
+    <div class="hero-grid-overlay" aria-hidden="true"></div>
+
+    <!-- Horizontal scan line -->
+    <div class="hero-scanline" aria-hidden="true"></div>
+
+    <div class="hero-inner">
+      <!-- Left column: Main content -->
+      <div class="hero-main">
+        <div class="hero-status" aria-label="Availability status">
+          <span class="status-ping"></span>
+          <span class="status-text">AVAILABLE FOR INTERNSHIP</span>
+        </div>
+
+        <h1 class="hero-name" aria-label="Lokesh S">
+          <span class="name-word" id="name-l">LOKESH S</span>
+        </h1>
+
+        <div class="hero-role-line">
+          <span class="role-dash">—</span>
+          <div class="hero-role-wrap">
+            <span class="hero-role-static">Aspiring </span>
+            <span class="hero-role-typewriter" id="typewriter-target"></span>
+            <span class="typewriter-cursor" aria-hidden="true">█</span>
+          </div>
+        </div>
+
+        <p class="hero-tagline">
+          "Building intelligent and scalable digital<br/>
+          solutions with creativity and precision."
+        </p>
+
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">
+            <span class="btn-text">Start a Conversation</span>
+            <span class="btn-arrow">→</span>
+          </a>
+          <a href="#projects" class="btn btn-outline">
+            <span class="btn-text">View Work</span>
+          </a>
+        </div>
+
+        <!-- Stat row -->
+        <div class="hero-stats" aria-label="Key statistics">
+          <div class="hero-stat">
+            <span class="stat-value" data-target="5">0</span>
+            <span class="stat-plus">+</span>
+            <span class="stat-label">Tech Stack</span>
+          </div>
+          <div class="hero-stat-divider" aria-hidden="true"></div>
+          <div class="hero-stat">
+            <span class="stat-value" data-target="5">0</span>
+            <span class="stat-plus">+</span>
+            <span class="stat-label">Projects</span>
+          </div>
+          <div class="hero-stat-divider" aria-hidden="true"></div>
+          <div class="hero-stat">
+            <span class="stat-value" data-target="1">0</span>
+            <span class="stat-label">Internship</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right column: Code card -->
+      <aside class="hero-code-card" aria-label="Developer identity card">
+        <div class="code-card-header">
+          <span class="code-dot red"></span>
+          <span class="code-dot yellow"></span>
+          <span class="code-dot green"></span>
+          <span class="code-filename">profile.json</span>
+        </div>
+        <pre class="code-body"><code><span class="c-brace">{</span>
+  <span class="c-key">"name"</span><span class="c-colon">:</span> <span class="c-str">"Lokesh S"</span><span class="c-comma">,</span>
+  <span class="c-key">"role"</span><span class="c-colon">:</span> <span class="c-str">"Web Developer"</span><span class="c-comma">,</span>
+  <span class="c-key">"education"</span><span class="c-colon">:</span> <span class="c-str">"B.Sc CS (2nd Yr)"</span><span class="c-comma">,</span>
+  <span class="c-key">"skills"</span><span class="c-colon">:</span> <span class="c-brace">[</span>
+    <span class="c-str">"HTML"</span><span class="c-comma">,</span> <span class="c-str">"CSS"</span><span class="c-comma">,</span>
+    <span class="c-str">"JavaScript"</span><span class="c-comma">,</span>
+    <span class="c-str">"Python"</span><span class="c-comma">,</span> <span class="c-str">"Java"</span>
+  <span class="c-brace">]</span><span class="c-comma">,</span>
+  <span class="c-key">"status"</span><span class="c-colon">:</span> <span class="c-cyan">"available"</span><span class="c-comma">,</span>
+  <span class="c-key">"coffee"</span><span class="c-colon">:</span> <span class="c-num">true</span>
+<span class="c-brace">}</span></code></pre>
+        <div class="code-card-glow"></div>
+      </aside>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="hero-scroll-cue" aria-hidden="true">
+      <div class="scroll-mouse">
+        <div class="scroll-wheel"></div>
+      </div>
+      <span>SCROLL</span>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       ABOUT SECTION
+  ═══════════════════════════════════════════ -->
+  <section id="about" aria-labelledby="about-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-index" aria-hidden="true">01</span>
+        <h2 class="section-title" id="about-heading">About Me</h2>
+        <div class="section-line" aria-hidden="true"></div>
+      </div>
+
+      <div class="about-layout">
+        <!-- Avatar / identity column -->
+        <div class="about-identity">
+          <div class="avatar-container">
+            <div class="avatar-hex">
+              <div class="hex-inner">
+                <span class="hex-initials">LS</span>
+              </div>
+              <div class="hex-orbit orbit-1"></div>
+              <div class="hex-orbit orbit-2"></div>
+            </div>
+            <div class="avatar-info-card">
+              <div class="aic-row">
+                <span class="aic-label">ROLE</span>
+                <span class="aic-val">Web Developer</span>
+              </div>
+              <div class="aic-row">
+                <span class="aic-label">EDU</span>
+                <span class="aic-val">B.Sc CS · 2nd Year</span>
+              </div>
+              <div class="aic-row">
+                <span class="aic-label">STATUS</span>
+                <span class="aic-val aic-available">
+                  <span class="status-ping small"></span> Open to Work
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-traits">
+            <span class="trait-tag">Problem Solver</span>
+            <span class="trait-tag">Fast Learner</span>
+            <span class="trait-tag">Creative Thinker</span>
+            <span class="trait-tag">Detail-Oriented</span>
+          </div>
+        </div>
+
+        <!-- Text column -->
+        <div class="about-text-col">
+          <p class="about-para lead-para">
+            I'm a <mark>B.Sc Computer Science student</mark> with a strong passion for web and software development. I enjoy approaching problems from different angles and building efficient, scalable solutions.
+          </p>
+          <p class="about-para">
+            Currently, I'm strengthening my backend skills while continuously improving my frontend development expertise. I believe great software emerges at the crossroads of technical rigor and creative intuition.
+          </p>
+
+          <div class="about-highlights">
+            <div class="highlight-item">
+              <div class="hi-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              </div>
+              <div class="hi-content">
+                <span class="hi-label">Education</span>
+                <span class="hi-value">B.Sc Computer Science</span>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <div class="hi-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+              </div>
+              <div class="hi-content">
+                <span class="hi-label">Internship</span>
+                <span class="hi-value">Prodigy Infotech</span>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <div class="hi-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </div>
+              <div class="hi-content">
+                <span class="hi-label">Focus</span>
+                <span class="hi-value">Full-Stack Development</span>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <div class="hi-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+              <div class="hi-content">
+                <span class="hi-label">Goal</span>
+                <span class="hi-value">Scalable, Impactful Products</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-cta">
+            <a href="mailto:lokesridhar@gmail.com" class="btn btn-primary btn-sm">Get In Touch</a>
+            <a href="https://github.com/lokesh977-s" target="_blank" rel="noopener" class="btn btn-outline btn-sm">GitHub Profile</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SKILLS SECTION
+  ═══════════════════════════════════════════ -->
+  <section id="skills" aria-labelledby="skills-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-index" aria-hidden="true">02</span>
+        <h2 class="section-title" id="skills-heading">Tech Stack</h2>
+        <div class="section-line" aria-hidden="true"></div>
+      </div>
+
+      <p class="section-subtitle">Technologies I build with — and currently mastering</p>
+
+      <div class="skills-layout">
+
+        <!-- Frontend -->
+        <div class="skill-group" data-reveal>
+          <div class="sg-header">
+            <div class="sg-icon-wrap">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <h3 class="sg-title">Frontend</h3>
+            <span class="sg-badge">Core</span>
+          </div>
+          <div class="sg-bars">
+            <div class="skill-row" data-level="92">
+              <div class="sr-meta">
+                <span class="sr-name">HTML5</span>
+                <span class="sr-pct">92%</span>
+              </div>
+              <div class="sr-track">
+                <div class="sr-fill" style="--target:92%">
+                  <div class="sr-shimmer"></div>
+                </div>
+              </div>
+            </div>
+            <div class="skill-row" data-level="87">
+              <div class="sr-meta">
+                <span class="sr-name">CSS3</span>
+                <span class="sr-pct">87%</span>
+              </div>
+              <div class="sr-track">
+                <div class="sr-fill" style="--target:87%">
+                  <div class="sr-shimmer"></div>
+                </div>
+              </div>
+            </div>
+            <div class="skill-row" data-level="76">
+              <div class="sr-meta">
+                <span class="sr-name">JavaScript</span>
+                <span class="sr-pct">76%</span>
+              </div>
+              <div class="sr-track">
+                <div class="sr-fill" style="--target:76%">
+                  <div class="sr-shimmer"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Backend -->
+        <div class="skill-group" data-reveal>
+          <div class="sg-header">
+            <div class="sg-icon-wrap purple">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <h3 class="sg-title">Backend</h3>
+            <span class="sg-badge learning">Learning</span>
+          </div>
+          <div class="sg-bars">
+            <div class="skill-row" data-level="55">
+              <div class="sr-meta">
+                <span class="sr-name">Python / Flask</span>
+                <span class="sr-pct">30%</span>
+              </div>
+              <div class="sr-track">
+                <div class="sr-fill purple-fill" style="--target:30%">
+                  <div class="sr-shimmer"></div>
+                </div>
+              </div>
+            </div>
+            <div class="skill-row" data-level="42">
+              <div class="sr-meta">
+                <span class="sr-name">Node.js</span>
+                <span class="sr-pct">42%</span>
+              </div>
+              <div class="sr-track">
+                <div class="sr-fill purple-fill" style="--target:42%">
+                  <div class="sr-shimmer"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Languages -->
+        <div class="skill-group lang-group" data-reveal>
+          <div class="sg-header">
+            <div class="sg-icon-wrap blue">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+            </div>
+            <h3 class="sg-title">Languages</h3>
+            <span class="sg-badge blue-badge">Proficient</span>
+          </div>
+          <div class="lang-orbit-grid">
+            <div class="lang-pill" data-lang="Python">
+              <span class="lang-icon">🐍</span>
+              <span>Python</span>
+            </div>
+            <div class="lang-pill" data-lang="Java">
+              <span class="lang-icon">☕</span>
+              <span>Java</span>
+            </div>
+            <div class="lang-pill" data-lang="C">
+              <span class="lang-icon">⚙️</span>
+              <span>C</span>
+            </div>
+            <div class="lang-pill" data-lang="C++">
+              <span class="lang-icon">🔧</span>
+              <span>C++</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       EXPERIENCE SECTION
+  ═══════════════════════════════════════════ -->
+  <section id="experience" aria-labelledby="exp-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-index" aria-hidden="true">03</span>
+        <h2 class="section-title" id="exp-heading">Experience</h2>
+        <div class="section-line" aria-hidden="true"></div>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-spine" aria-hidden="true"></div>
+
+        <article class="timeline-item" data-reveal>
+          <div class="tl-marker" aria-hidden="true">
+            <div class="tl-pulse"></div>
+          </div>
+          <div class="tl-content">
+            <div class="tl-card">
+              <!-- Card glow accent -->
+              <div class="tl-card-accent" aria-hidden="true"></div>
+
+              <div class="tl-card-top">
+                <div class="tl-company-logo" aria-hidden="true">PI</div>
+                <div class="tl-meta">
+                  <h3 class="tl-role">Web Developer</h3>
+                  <p class="tl-company">Prodigy Infotech</p>
+                  <div class="tl-badges">
+                    <span class="badge-duration">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                      1 Month
+                    </span>
+                    <span class="badge-type">Internship</span>
+                  </div>
+                </div>
+                <div class="tl-year" aria-hidden="true">2026</div>
+              </div>
+
+              <p class="tl-desc">
+                Worked on developing responsive web applications, improving UI structure, and implementing interactive features using modern web technologies. Collaborated with teams to deliver production-ready frontend solutions.
+              </p>
+
+              <div class="tl-tech-stack">
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>JavaScript</span>
+                <span>Responsive Design</span>
+                <span>UI/UX</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       PROJECTS SECTION
+  ═══════════════════════════════════════════ -->
+  <section id="projects" aria-labelledby="projects-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-index" aria-hidden="true">04</span>
+        <h2 class="section-title" id="projects-heading">Projects</h2>
+        <div class="section-line" aria-hidden="true"></div>
+      </div>
+
+      <p class="section-subtitle">Selected works — built to solve real problems</p>
+
+      <div class="projects-grid">
+
+        <!-- Project 01 -->
+        <article class="project-card" data-tilt data-color="cyan">
+          <div class="pc-noise" aria-hidden="true"></div>
+          <div class="pc-number" aria-hidden="true">01</div>
+          <div class="pc-header">
+            <div class="pc-icon-wrap cyan">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+            </div>
+            <div class="pc-links">
+              <a href="https://github.com/lokesh977-s" target="_blank" rel="noopener" class="pc-link" aria-label="View on GitHub">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              </a>
+              <a href="#" class="pc-link" aria-label="Live demo">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
+          </div>
+          <h3 class="pc-title">Responsive Portfolio Website</h3>
+          <p class="pc-desc">A sleek, responsive personal portfolio featuring smooth animations, dark theme, and optimized performance across all device sizes.</p>
+          <div class="pc-stack">
+            <span>HTML</span><span>CSS</span><span>JavaScript</span>
+          </div>
+          <div class="pc-status live">
+            <span class="status-dot-small"></span> Live
+          </div>
+          <div class="pc-hover-bg" aria-hidden="true"></div>
+        
+          <div class="pc-status wip">
+            <span class="status-dot-small wip"></span> In Progress
+          </div>
+          <div class="pc-hover-bg" aria-hidden="true"></div>
+        </article>
+
+        <!-- Project 03 -->
+        <article class="project-card" data-tilt data-color="blue">
+          <div class="pc-noise" aria-hidden="true"></div>
+          <div class="pc-number" aria-hidden="true">03</div>
+          <div class="pc-header">
+            <div class="pc-icon-wrap blue">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <div class="pc-links">
+              <a href="https://github.com/lokesh977-s/prodigy-task5.git" target="_blank" rel="noopener" class="pc-link" aria-label="View on GitHub">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              </a>
+              <a href="https://bespoke-unicorn-93d076.netlify.app" target="_blank" rel="noopener" class="pc-link" aria-label="Live demo">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
+          </div>
+          <h3 class="pc-title">Weather Dashboard</h3>
+          <p class="pc-desc">Real-time weather application fetching live data via API with animated weather icons, 5-day forecast, and location-based detection.</p>
+          <div class="pc-stack">
+            <span>JavaScript</span><span>REST API</span><span>CSS</span>
+          </div>
+          <div class="pc-status live">
+            <span class="status-dot-small"></span> Live
+          </div>
+          <div class="pc-hover-bg" aria-hidden="true"></div>
+        </article>
+
+        <!-- Project 04: Coming Soon -->
+        <article class="project-card project-card-ghost" data-color="cyan">
+          <div class="pc-ghost-inner">
+            <div class="ghost-plus" aria-hidden="true">+</div>
+            <h3 class="pc-ghost-title">More Coming Soon</h3>
+            <p class="pc-ghost-sub">Currently building exciting new projects. Follow for updates.</p>
+            <a href="https://github.com/lokesh977-s" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
+              Follow on GitHub
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       CERTIFICATIONS SECTION
+  ═══════════════════════════════════════════ -->
+  <section id="certifications" aria-labelledby="cert-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-index" aria-hidden="true">05</span>
+        <h2 class="section-title" id="cert-heading">Certifications</h2>
+        <div class="section-line" aria-hidden="true"></div>
+      </div>
+
+      <div class="cert-grid">
+
+        <article class="cert-card" data-reveal>
+          <div class="cert-foil" aria-hidden="true"></div>
+          <div class="cert-icon-ring">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+          </div>
+          <div class="cert-body">
+            <span class="cert-category">Diploma</span>
+            <h3 class="cert-title">PGDCA</h3>
+            <p class="cert-detail">Post Graduate Diploma in Computer Applications</p>
+            <div class="cert-spec">CSS Specialization</div>
+          </div>
+          <div class="cert-verified">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            Verified
+          </div>
+        </article>
+
+        <article class="cert-card cert-internship" data-reveal>
+          <div class="cert-foil" aria-hidden="true"></div>
+          <div class="cert-icon-ring purple">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+          </div>
+          <div class="cert-body">
+            <span class="cert-category">Internship Certificate</span>
+            <h3 class="cert-title">Web Developer Intern</h3>
+            <p class="cert-detail">Prodigy Infotech — Responsive Web Development</p>
+            <div class="cert-spec purple-spec">1 Month · 2026</div>
+          </div>
+          <div class="cert-verified purple-verified">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            Issued
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       CONTACT SECTION
+  ═══════════════════════════════════════════ -->
+  <section id="contact" aria-labelledby="contact-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-index" aria-hidden="true">06</span>
+        <h2 class="section-title" id="contact-heading">Contact</h2>
+        <div class="section-line" aria-hidden="true"></div>
+      </div>
+
+      <div class="contact-layout">
+        <!-- Left: info -->
+        <div class="contact-info" data-reveal>
+          <h3 class="contact-headline">
+            Let's Build Something<br/>
+            <em>Remarkable Together</em>
+          </h3>
+          <p class="contact-body">
+            I'm actively looking for internship opportunities where I can contribute, grow, and make an impact. Whether you have a role, a project, or just want to connect — I'd love to hear from you.
+          </p>
+
+          <div class="contact-channels">
+            <a href="mailto:lokesridhar@gmail.com" class="channel-item">
+              <div class="ch-icon-wrap">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div class="ch-text">
+                <span class="ch-label">Email</span>
+                <span class="ch-value">lokesridhar@gmail.com</span>
+              </div>
+              <span class="ch-arrow">↗</span>
+            </a>
+
+            <a href="https://www.linkedin.com/in/lokesh-s-288ba4318" target="_blank" rel="noopener" class="channel-item">
+              <div class="ch-icon-wrap">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              </div>
+              <div class="ch-text">
+                <span class="ch-label">LinkedIn</span>
+                <span class="ch-value">lokesh-s-288ba4318</span>
+              </div>
+              <span class="ch-arrow">↗</span>
+            </a>
+
+            <a href="https://github.com/lokesh977-s" target="_blank" rel="noopener" class="channel-item">
+              <div class="ch-icon-wrap">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              </div>
+              <div class="ch-text">
+                <span class="ch-label">GitHub</span>
+                <span class="ch-value">lokesh977-s</span>
+              </div>
+              <span class="ch-arrow">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: form -->
+        <div class="contact-form-col" data-reveal>
+          <form id="contact-form" class="contact-form" novalidate>
+            <div class="cf-row">
+              <div class="cf-field">
+                <label for="cf-name">Your Name <span aria-hidden="true">*</span></label>
+                <input type="text" id="cf-name" name="name" placeholder="Jane Smith" required autocomplete="name" />
+              </div>
+              <div class="cf-field">
+                <label for="cf-email">Email Address <span aria-hidden="true">*</span></label>
+                <input type="email" id="cf-email" name="email" placeholder="jane@company.com" required autocomplete="email" />
+              </div>
+            </div>
+            <div class="cf-field">
+              <label for="cf-subject">Subject</label>
+              <input type="text" id="cf-subject" name="subject" placeholder="Internship Opportunity" autocomplete="off" />
+            </div>
+            <div class="cf-field">
+              <label for="cf-message">Message <span aria-hidden="true">*</span></label>
+              <textarea id="cf-message" name="message" placeholder="Tell me about the opportunity or project..." rows="5" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-submit" id="cf-submit">
+              <span class="btn-text">Send Message</span>
+              <span class="btn-icon">→</span>
+              <span class="btn-loading" aria-hidden="true"></span>
+            </button>
+            <div id="cf-feedback" class="cf-feedback" role="alert" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════ -->
+  <footer id="footer" aria-label="Site footer">
+    <div class="footer-glow" aria-hidden="true"></div>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="footer-logo">
+            <span class="brand-bracket">[</span>LOKESH<span class="brand-accent">_S</span><span class="brand-bracket">]</span>
+          </span>
+          <p class="footer-tagline">"Building intelligent and scalable digital solutions."</p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="footer-socials">
+          <a href="mailto:lokesridhar@gmail.com" class="fsocial" aria-label="Send email">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16v16H4z"/>
+              <polyline points="22 6 12 13 2 6"/>
+            </svg>
+          </a>
+          <a href="https://www.linkedin.com/in/lokesh-s-288ba4318" target="_blank" rel="noopener" class="fsocial" aria-label="LinkedIn profile">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="https://github.com/lokesh977-s" target="_blank" rel="noopener" class="fsocial" aria-label="GitHub profile">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Designed & developed by <strong>Lokesh S</strong></span>
+        <span class="footer-copy">© 2026 · All rights reserved</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
